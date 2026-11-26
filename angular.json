@@ -19,9 +19,11 @@
             "browser": "src/main.ts",
             "tsConfig": "tsconfig.app.json",
             "assets": [
+              "public/favicon.ico",
               {
-                "glob": "**/*",
-                "input": "public"
+                "glob": "**/**",
+                "input": "src/app/components/assets",
+                "output": "assets"
               }
             ],
             "styles": [
