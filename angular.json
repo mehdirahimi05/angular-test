@@ -22,7 +22,7 @@
               "public/favicon.ico",
               {
                 "glob": "**/**",
-                "input": "src/app/components/assets",
+                "input": "src/app/assets",
                 "output": "assets"
               }
             ],
