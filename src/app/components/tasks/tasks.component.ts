@@ -1,15 +1,18 @@
 import { Component, Input, Output } from '@angular/core';
 import { TaskComponent } from './task/task.component';
+import { NewTaskComponent } from './new-task/new-task.component';
+import { NewTaskDate } from './task/task.model';
 
 @Component({
-  imports: [TaskComponent],
+  imports: [TaskComponent, NewTaskComponent],
   selector: 'app-tasks',
   styleUrl: './tasks.component.css',
   templateUrl: './tasks.component.html',
 })
 export class TasksComponent {
-  @Input({required: true}) userId: string | undefined;
-  @Input({required: true}) name: string | undefined;
+  @Input({required: true}) userId!: string;
+  @Input({required: true}) name!: string;
+  isAddingTask = false;
   
   tasks = [
   {
@@ -43,5 +46,24 @@ get selectedUserTasks() {
 
 onCompleteTask(id: string){
   this.tasks = this.tasks.filter((task) => task.id !== id);
+}
+
+onStartAddTask(){
+  this.isAddingTask = true;
+}
+
+onCancelAddTask(){
+  this.isAddingTask = false;
+}
+
+onAddTask(taskData:NewTaskDate){
+  this.tasks.push({
+    id: new Date().getTime().toString(),
+    userId: this.userId,
+    title: taskData.title,
+    summary: taskData.summary,
+    dueDate: taskData.date
+  })
+  this.isAddingTask = false;
 }
 }
