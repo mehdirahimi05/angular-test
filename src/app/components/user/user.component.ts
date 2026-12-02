@@ -1,7 +1,16 @@
-import { Component, signal, computed } from '@angular/core';
-import { DUMMY_USERS } from '../../dummy-users';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 
-const randomIndex = Math.floor(Math.random() * DUMMY_USERS.length);
+// type User = {
+//     id: string;
+//     avatar: string;
+//     name: string;
+//   };
+
+interface User{
+  id: string;
+  avatar: string;
+  name: string;
+}
 
 @Component({
   imports: [],
@@ -10,16 +19,15 @@ const randomIndex = Math.floor(Math.random() * DUMMY_USERS.length);
   templateUrl: './user.component.html',
 })
 export class UserComponent {
-  selectedUser = signal(DUMMY_USERS[randomIndex]);
-  imagePath = computed(() => 'assets/users/' + this.selectedUser().avatar)
+  // !: es wird defenitiv initialisiert
+  @Input({required: true}) user!: User;
+  @Output() select = new EventEmitter<string>(); 
 
-  // get imagePath() {
-  //   return 'assets/users/' + this.selectedUser().avatar;
-  // }
-
+  get imagePath() {
+    return 'assets/users/' + this.user.avatar;
+  }
   onSelectUser(){
-    const randomIndex = Math.floor(Math.random() * DUMMY_USERS.length)
-    this.selectedUser.set(DUMMY_USERS[randomIndex])
+    this.select.emit(this.user.id);
   }
 }
 

@@ -1,10 +1,10 @@
 <div>
   <button (click)="onSelectUser()">
     <!--propertie binding -->
-    <img [src]="imagePath()" 
-         [alt]="selectedUser().name" 
+    <img [src]="imagePath" 
+         [alt]="user.name" 
     />
     <!--Dynamic Content-->
-    <span>{{ selectedUser().name }}</span>
+    <span>{{ user.name }}</span>
   </button>
 </div>
