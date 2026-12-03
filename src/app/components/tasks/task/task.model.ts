@@ -6,7 +6,7 @@ export interface Task {
   dueDate: string;
 }
 
-export interface NewTaskDate{
+export interface NewTaskData{
   title: string;
   summary: string;
   date: string;
